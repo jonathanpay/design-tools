@@ -988,6 +988,8 @@ function cstmVars(cfg, themeKey) {
     `--cbrd:${th.rule      || 'rgba(255,255,255,0.2)'}`,
     `--cfont-h:${font.headingFamily || "'Inter','Helvetica Neue',sans-serif"}`,
     `--cfont-b:${font.bodyFamily    || "'Inter','Helvetica Neue',sans-serif"}`,
+    `--cfont-hw:${font.headingWeight || 800}`,
+    `--cfont-hs:${font.headingScale || 1}`,
   ].join(';');
 }
 
@@ -1086,7 +1088,7 @@ CSTM.tip = (s, t, f, cfg) => {
   const v  = cstmVars(cfg, s.theme);
   return `<div class="slide cstm cstm-tip ${f}" style="${v}" data-step="${esc(fl.step)}">
     <div class="cstm-kicker">${esc(fl.kicker)}</div>
-    <h2 class="cstm-h2 cstm-grow">${acc(fl.headline, 'var(--cacc)')}</h2>
+    <h2 class="cstm-h2 cstm-grow"><span>${acc(fl.headline, 'var(--cacc)')}</span></h2>
     ${fl.body ? `<p class="cstm-body">${lineBreak(fl.body)}</p>` : ''}
     ${cstmFooter(s)}
   </div>`;

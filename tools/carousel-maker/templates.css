@@ -587,13 +587,13 @@
 }
 .cstm-h1 {
   font-family: var(--cfont-h, 'Inter','Helvetica Neue',sans-serif);
-  font-size: calc(34px * var(--slide-font-scale,1));
-  font-weight: 800; line-height: 1.15; margin: 0;
+  font-size: calc(34px * var(--slide-font-scale,1) * var(--cfont-hs, 1));
+  font-weight: var(--cfont-hw, 800); line-height: 1.15; margin: 0;
 }
 .cstm-h2 {
   font-family: var(--cfont-h, 'Inter','Helvetica Neue',sans-serif);
-  font-size: calc(26px * var(--slide-font-scale,1));
-  font-weight: 800; line-height: 1.2; margin: 0;
+  font-size: calc(26px * var(--slide-font-scale,1) * var(--cfont-hs, 1));
+  font-weight: var(--cfont-hw, 800); line-height: 1.2; margin: 0;
 }
 .cstm em { color: var(--cacc); font-style: normal; }
 .cstm-sub {

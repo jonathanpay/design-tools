@@ -190,40 +190,108 @@ window.CAROUSEL_STOCK_FAMILIES = [
     }
   },
 
-  /* ── Kath Pay — Signature (Kath's own posts and deconstructions) ──
-        From kathpay.com (read 2026-12-10): Poppins throughout, black on
-        white, warm grey #66615C, and the site accent hsl(284,14%,73%) =
-        lavender #BFB1C4. That lavender is too pale for text on white, so
-        the White theme uses a deepened plum #6B4F78 for accent words —
-        derived, not a published brand colour. No wordmark: the handle and
-        author slide carry her name. */
+  /* ── Kath Pay — three families, one system ─────────────────────────
+        Drawn from the choices already made for Kath's video thumbnails
+        in Canva, not from kathpay.com, which has no deliberate identity.
+        Montserrat (From the Hammock lettering) is body type in all three;
+        lavender ties Signature to Behind the Brands.
+        Accents contrast in hue with the ground, never a lighter or darker
+        tint of it: orange/gold (Signature), teal (Hammock), pink (Brands). Canva's script and
+        condensed faces are stood in for by Kaushan Script and Anton. */
   {
     id: 'kath-signature',
     label: 'Kath Pay — Signature',
-    subtitle: 'Poppins, black and white, lavender',
+    subtitle: 'Everyday: plum navy, lavender, orange and gold',
     handle: 'kathpay.com',
     logo: '',
     logoStyle: 'height:34px;max-width:150px;object-fit:contain',
     fonts: {
-      headingFamily: "'Poppins', 'Helvetica Neue', Arial, sans-serif",
-      bodyFamily: "'Poppins', 'Helvetica Neue', Arial, sans-serif",
-      googleFonts: 'Poppins:wght@400;500;600;700;800'
+      headingFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      headingWeight: 700,
+      bodyFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Montserrat:wght@400;500;600;700;800'
     },
     themes: {
       white: {
-        label: 'White', swatch: '#FFFFFF', bg: '#FFFFFF', bgAlt: '#F4F1F5',
-        text: '#000000', textMuted: '#66615C',
-        accent: '#6B4F78', accentText: '#FFFFFF', rule: 'rgba(0,0,0,0.12)'
+        label: 'White', swatch: '#FFFFFF', bg: '#FFFFFF', bgAlt: '#F3F0FC',
+        text: '#2A2358', textMuted: '#5F5A7D',
+        accent: '#B84A00', accentText: '#FFFFFF', rule: 'rgba(42,35,88,0.14)'
       },
-      black: {
-        label: 'Black', swatch: '#000000', bg: '#000000', bgAlt: '#1A1A1A',
-        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.72)',
-        accent: '#BFB1C4', accentText: '#000000', rule: 'rgba(255,255,255,0.16)'
+      navy: {
+        label: 'Plum navy', swatch: '#2A2358', bg: '#2A2358', bgAlt: '#382C62',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.76)',
+        accent: '#FFC145', accentText: '#2A2358', rule: 'rgba(255,255,255,0.16)'
       },
       lavender: {
-        label: 'Lavender', swatch: '#BFB1C4', bg: '#BFB1C4', bgAlt: '#B1A1B7',
-        text: '#000000', textMuted: 'rgba(0,0,0,0.72)',
-        accent: '#3E2C47', accentText: '#FFFFFF', rule: 'rgba(0,0,0,0.16)'
+        label: 'Lavender', swatch: '#D6C9FE', bg: '#D6C9FE', bgAlt: '#C7B7F8',
+        text: '#2A2358', textMuted: 'rgba(42,35,88,0.78)',
+        accent: '#8F3500', accentText: '#FFFFFF', rule: 'rgba(42,35,88,0.18)'
+      }
+    }
+  },
+
+  {
+    id: 'kath-hammock',
+    label: 'Kath — From the Hammock',
+    subtitle: 'Warm neutrals with teal, handwritten',
+    handle: 'From the Hammock',
+    logo: '',
+    logoStyle: 'height:34px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Kaushan Script', 'Segoe Script', cursive",
+      headingWeight: 400,
+      headingScale: 1.35,
+      bodyFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Kaushan+Script&family=Montserrat:wght@400;500;600;700;800'
+    },
+    themes: {
+      hammock: {
+        label: 'Hammock brown', swatch: '#4A3B35', bg: '#4A3B35', bgAlt: '#5C4A41',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.80)',
+        accent: '#6FD6D2', accentText: '#2E231F', rule: 'rgba(255,255,255,0.18)'
+      },
+      cream: {
+        label: 'Cream', swatch: '#F8F3EC', bg: '#F8F3EC', bgAlt: '#EDE3D6',
+        text: '#3B2D28', textMuted: '#6E5D54',
+        accent: '#0B6E70', accentText: '#FFFFFF', rule: 'rgba(59,45,40,0.15)'
+      },
+      sand: {
+        label: 'Sand', swatch: '#D3C1AC', bg: '#D3C1AC', bgAlt: '#C5B09A',
+        text: '#33261F', textMuted: 'rgba(51,38,31,0.80)',
+        accent: '#07555A', accentText: '#FFFFFF', rule: 'rgba(51,38,31,0.18)'
+      }
+    }
+  },
+
+  {
+    id: 'kath-brands',
+    label: 'Kath — Behind the Brands',
+    subtitle: 'Plum navy, hot pink, mint',
+    handle: 'Brains Behind the Brands',
+    logo: '',
+    logoStyle: 'height:34px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Anton', 'Oswald', Impact, sans-serif",
+      headingWeight: 400,
+      headingScale: 1.2,
+      bodyFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Anton&family=Montserrat:wght@400;500;600;700;800'
+    },
+    themes: {
+      night: {
+        label: 'Night', swatch: '#2A2358', bg: '#2A2358', bgAlt: '#382C62',
+        text: '#FFFFFF', textMuted: '#D6C9FE',
+        accent: '#FF5C8D', accentText: '#1D1840', rule: 'rgba(214,201,254,0.22)'
+      },
+      lavender: {
+        label: 'Lavender', swatch: '#D6C9FE', bg: '#D6C9FE', bgAlt: '#C7B7F8',
+        text: '#2A2358', textMuted: 'rgba(42,35,88,0.80)',
+        accent: '#A8004A', accentText: '#FFFFFF', rule: 'rgba(42,35,88,0.18)'
+      },
+      mint: {
+        label: 'Mint', swatch: '#D4EEE2', bg: '#D4EEE2', bgAlt: '#C1E4D4',
+        text: '#0B3D2A', textMuted: '#2F5C4A',
+        accent: '#B5004F', accentText: '#FFFFFF', rule: 'rgba(0,108,63,0.2)'
       }
     }
   }

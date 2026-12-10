@@ -83,11 +83,17 @@ Currently shipped:
   `#231F20`). Lato headings (the site's own fallback for its paid Effra face),
   Open Sans body. Logo `assets/logos/hem-full.svg`; the navy theme uses the
   white-text `hem-full-inv.svg`.
-- **Kath Pay — Signature** (`kath-signature`) — Kath's own posts. Themes
-  `white` / `black` / `lavender`, from kathpay.com: Poppins, black on white,
-  warm grey `#66615C`, lavender `#BFB1C4`. The White theme's plum accent
-  `#6B4F78` is a darkened lavender for legibility, not a published colour.
-  No logo; the handle and author slide carry her name.
+- **Kath** — three families sharing Montserrat body type, drawn from the
+  Canva thumbnail choices (kathpay.com has no deliberate identity):
+  `kath-signature` (everyday; `white` / `navy` / `lavender`),
+  `kath-hammock` (From the Hammock; Kaushan Script headings; `hammock` /
+  `cream` / `sand`) and `kath-brands` (Brains Behind the Brands; Anton
+  headings; `night` / `lavender` / `mint`). Kaushan Script and Anton are
+  stand-ins for the Canva faces. Accents contrast in hue with the
+  ground (orange/gold, teal and pink respectively), not tints of it. No logo files yet.
+  A family may set `fonts.headingWeight` (default 800) so single-weight
+  faces are not synthetically bolded. `fonts.headingScale`
+  (default 1) sizes headings up for small-set faces.
 
 A theme may set its own `logo`, which wins over the family `logo` on that
 theme (used for HEM's navy).
