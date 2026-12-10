@@ -43,6 +43,12 @@ without a second asset file.
 **Built-in families** (`jp-editorial`, `jp-magazine`, `hea-clean`, `hea-shapes`)
 have their own CSS-bound layouts and ship in the repo.
 
+`jp-editorial` and `jp-magazine` are **retired** (`retired: true` in
+`templates.js`): JP Standard is Jon's one family now. They still render, so
+saved decks and share links that use them open as before, but the family
+picker only shows a retired family to a deck already on it, and the template
+browser leaves them out. New carousels start on `jp-standard`.
+
 **Custom-style families** render on the generic `.cstm` engine: two font
 families plus per-theme colour roles (`bg`, `bgAlt`, `text`, `textMuted`,
 `accent`, `accentText`, `rule`, `swatch`). Imported via the app's
@@ -69,6 +75,28 @@ Currently shipped:
   `#D9BA45`, paper `#FAFAFA`), Bebas Neue caps headings with Barlow Condensed
   as the web-loaded fallback, Inter body. Mirrors the deck spec
   `Sermon Deck — Visual Style Specification (LTSL Brand)`.
+
+- **HEM — Brand** (`hem-brand`) — Holistic Email Marketing, the
+  consultancy. Themes `white` / `navy` / `sky` / `green` / `orange`, taken
+  from holisticemailmarketing.com's logo and stylesheet (navy `#2F3689`, sky
+  `#4AA4DB`, logo orange `#F6921E`, green `#8CC03F`, red `#BE1E2D`, ink
+  `#231F20`). Lato headings (the site's own fallback for its paid Effra face),
+  Open Sans body. Logo `assets/logos/hem-full.svg`; the navy theme uses the
+  white-text `hem-full-inv.svg`.
+- **Kath** — three families sharing Montserrat body type, drawn from the
+  Canva thumbnail choices (kathpay.com has no deliberate identity):
+  `kath-signature` (everyday; `white` / `navy` / `lavender`),
+  `kath-hammock` (From the Hammock; Kaushan Script headings; `hammock` /
+  `cream` / `sand`) and `kath-brands` (Brains Behind the Brands; Anton
+  headings; `night` / `lavender` / `mint`). Kaushan Script and Anton are
+  stand-ins for the Canva faces. Accents contrast in hue with the
+  ground (orange/gold, teal and pink respectively), not tints of it. No logo files yet.
+  A family may set `fonts.headingWeight` (default 800) so single-weight
+  faces are not synthetically bolded. `fonts.headingScale`
+  (default 1) sizes headings up for small-set faces.
+
+A theme may set its own `logo`, which wins over the family `logo` on that
+theme (used for HEM's navy).
 
 ### Engine notes for family authors
 

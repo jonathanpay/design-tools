@@ -139,6 +139,161 @@ window.CAROUSEL_STOCK_FAMILIES = [
         accent: '#1E1B4B', accentText: '#E9E8F0', rule: 'rgba(54,55,55,0.14)'
       }
     }
+  },
+
+  /* ── HEM — Brand (Holistic Email Marketing, the consultancy) ──────
+        Colours from holisticemailmarketing.com (logo.svg and theme
+        main.css, read 2026-12-10): logo orange #F6921E, red #BE1E2D,
+        green #8CC03F, grey #6D6E70, ink #231F20; site navy #2F3689 and
+        sky blue #4AA4DB. The site sets headings in Effra (a paid face)
+        with Lato as its own fallback, body in Open Sans — so Lato here.
+        Navy carries the white-text logo; the other grounds the normal one. */
+  {
+    id: 'hem-brand',
+    label: 'HEM — Brand',
+    subtitle: 'Holistic Email Marketing: white, navy, logo colours',
+    handle: 'holisticemailmarketing.com',
+    logo: 'assets/logos/hem-full.svg',
+    logoStyle: 'height:30px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Lato', 'Helvetica Neue', Arial, sans-serif",
+      bodyFamily: "'Open Sans', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Lato:wght@400;700;900&family=Open+Sans:wght@400;600;700'
+    },
+    themes: {
+      white: {
+        label: 'White', swatch: '#FFFFFF', bg: '#FFFFFF', bgAlt: '#F7F7F7',
+        text: '#231F20', textMuted: '#555555',
+        accent: '#BE1E2D', accentText: '#FFFFFF', rule: 'rgba(35,31,32,0.12)'
+      },
+      navy: {
+        label: 'Navy', swatch: '#2F3689', bg: '#2F3689', bgAlt: '#252A6C',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.78)',
+        accent: '#F6921E', accentText: '#231F20', rule: 'rgba(255,255,255,0.16)',
+        logo: 'assets/logos/hem-full-inv.svg'
+      },
+      sky: {
+        label: 'Sky', swatch: '#4AA4DB', bg: '#4AA4DB', bgAlt: '#3B93CA',
+        text: '#14183F', textMuted: 'rgba(20,24,63,0.78)',
+        accent: '#2F3689', accentText: '#FFFFFF', rule: 'rgba(20,24,63,0.18)'
+      },
+      green: {
+        label: 'Green', swatch: '#8CC03F', bg: '#8CC03F', bgAlt: '#7DAF33',
+        text: '#231F20', textMuted: 'rgba(35,31,32,0.78)',
+        accent: '#2F3689', accentText: '#FFFFFF', rule: 'rgba(35,31,32,0.18)'
+      },
+      orange: {
+        label: 'Orange', swatch: '#F6921E', bg: '#F6921E', bgAlt: '#E5830F',
+        text: '#231F20', textMuted: 'rgba(35,31,32,0.8)',
+        accent: '#2F3689', accentText: '#FFFFFF', rule: 'rgba(35,31,32,0.18)'
+      }
+    }
+  },
+
+  /* ── Kath Pay — three families, one system ─────────────────────────
+        Drawn from the choices already made for Kath's video thumbnails
+        in Canva, not from kathpay.com, which has no deliberate identity.
+        Montserrat (From the Hammock lettering) is body type in all three;
+        lavender ties Signature to Behind the Brands.
+        Accents contrast in hue with the ground, never a lighter or darker
+        tint of it: orange/gold (Signature), teal (Hammock), pink (Brands). Canva's script and
+        condensed faces are stood in for by Kaushan Script and Anton. */
+  {
+    id: 'kath-signature',
+    label: 'Kath Pay — Signature',
+    subtitle: 'Everyday: plum navy, lavender, orange and gold',
+    handle: 'kathpay.com',
+    logo: '',
+    logoStyle: 'height:34px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      headingWeight: 700,
+      bodyFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Montserrat:wght@400;500;600;700;800'
+    },
+    themes: {
+      white: {
+        label: 'White', swatch: '#FFFFFF', bg: '#FFFFFF', bgAlt: '#F3F0FC',
+        text: '#2A2358', textMuted: '#5F5A7D',
+        accent: '#B84A00', accentText: '#FFFFFF', rule: 'rgba(42,35,88,0.14)'
+      },
+      navy: {
+        label: 'Plum navy', swatch: '#2A2358', bg: '#2A2358', bgAlt: '#382C62',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.76)',
+        accent: '#FFC145', accentText: '#2A2358', rule: 'rgba(255,255,255,0.16)'
+      },
+      lavender: {
+        label: 'Lavender', swatch: '#D6C9FE', bg: '#D6C9FE', bgAlt: '#C7B7F8',
+        text: '#2A2358', textMuted: 'rgba(42,35,88,0.78)',
+        accent: '#8F3500', accentText: '#FFFFFF', rule: 'rgba(42,35,88,0.18)'
+      }
+    }
+  },
+
+  {
+    id: 'kath-hammock',
+    label: 'Kath — From the Hammock',
+    subtitle: 'Warm neutrals with teal, handwritten',
+    handle: 'From the Hammock',
+    logo: '',
+    logoStyle: 'height:34px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Kaushan Script', 'Segoe Script', cursive",
+      headingWeight: 400,
+      headingScale: 1.35,
+      bodyFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Kaushan+Script&family=Montserrat:wght@400;500;600;700;800'
+    },
+    themes: {
+      hammock: {
+        label: 'Hammock brown', swatch: '#4A3B35', bg: '#4A3B35', bgAlt: '#5C4A41',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.80)',
+        accent: '#6FD6D2', accentText: '#2E231F', rule: 'rgba(255,255,255,0.18)'
+      },
+      cream: {
+        label: 'Cream', swatch: '#F8F3EC', bg: '#F8F3EC', bgAlt: '#EDE3D6',
+        text: '#3B2D28', textMuted: '#6E5D54',
+        accent: '#0B6E70', accentText: '#FFFFFF', rule: 'rgba(59,45,40,0.15)'
+      },
+      sand: {
+        label: 'Sand', swatch: '#D3C1AC', bg: '#D3C1AC', bgAlt: '#C5B09A',
+        text: '#33261F', textMuted: 'rgba(51,38,31,0.80)',
+        accent: '#07555A', accentText: '#FFFFFF', rule: 'rgba(51,38,31,0.18)'
+      }
+    }
+  },
+
+  {
+    id: 'kath-brands',
+    label: 'Kath — Behind the Brands',
+    subtitle: 'Plum navy, hot pink, mint',
+    handle: 'Brains Behind the Brands',
+    logo: '',
+    logoStyle: 'height:34px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Anton', 'Oswald', Impact, sans-serif",
+      headingWeight: 400,
+      headingScale: 1.2,
+      bodyFamily: "'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Anton&family=Montserrat:wght@400;500;600;700;800'
+    },
+    themes: {
+      night: {
+        label: 'Night', swatch: '#2A2358', bg: '#2A2358', bgAlt: '#382C62',
+        text: '#FFFFFF', textMuted: '#D6C9FE',
+        accent: '#FF5C8D', accentText: '#1D1840', rule: 'rgba(214,201,254,0.22)'
+      },
+      lavender: {
+        label: 'Lavender', swatch: '#D6C9FE', bg: '#D6C9FE', bgAlt: '#C7B7F8',
+        text: '#2A2358', textMuted: 'rgba(42,35,88,0.80)',
+        accent: '#A8004A', accentText: '#FFFFFF', rule: 'rgba(42,35,88,0.18)'
+      },
+      mint: {
+        label: 'Mint', swatch: '#D4EEE2', bg: '#D4EEE2', bgAlt: '#C1E4D4',
+        text: '#0B3D2A', textMuted: '#2F5C4A',
+        accent: '#B5004F', accentText: '#FFFFFF', rule: 'rgba(0,108,63,0.2)'
+      }
+    }
   }
 ];
 

@@ -30,11 +30,11 @@ const fmtSlide = (slide) => slide.format === 'portrait' ? 'portrait' : '';
 // ── Families ───────────────────────────────────────────────────────
 const FAMILIES = {
   'jp-editorial': {
-    brand: 'jp', label: 'JP — Editorial', subtitle: 'Refined navy + gold',
+    brand: 'jp', retired: true, label: 'JP — Editorial', subtitle: 'Refined navy + gold',
     themes: ['navy','white','gold'],
   },
   'jp-magazine': {
-    brand: 'jp', label: 'JP — Magazine', subtitle: 'Luxe oversized italic',
+    brand: 'jp', retired: true, label: 'JP — Magazine', subtitle: 'Luxe oversized italic',
     themes: ['navy','cream','midnight'],
   },
   'hea-clean': {
@@ -988,6 +988,8 @@ function cstmVars(cfg, themeKey) {
     `--cbrd:${th.rule      || 'rgba(255,255,255,0.2)'}`,
     `--cfont-h:${font.headingFamily || "'Inter','Helvetica Neue',sans-serif"}`,
     `--cfont-b:${font.bodyFamily    || "'Inter','Helvetica Neue',sans-serif"}`,
+    `--cfont-hw:${font.headingWeight || 800}`,
+    `--cfont-hs:${font.headingScale || 1}`,
   ].join(';');
 }
 
@@ -1009,13 +1011,22 @@ function markHtml(src, cls, style){
 // Author-slide mark: slide-level override (logoUrl) wins, else the family mark.
 function authorMark(s, cfg, familyFallback){
   const fl = s.fields || {};
-  const src = fl.logoUrl || (cfg && cfg.logo) || familyFallback || '';
+  const src = fl.logoUrl || themeLogo(cfg, s.theme) || familyFallback || '';
   return markHtml(src, 'author-mark', (cfg && cfg.logoStyle) || '');
 }
 
-function cstmLogo(cfg) {
-  if (!cfg.logo) return '';
-  return markHtml(cfg.logo, 'cstm-logo', cfg.logoStyle || 'height:40px;max-width:150px;object-fit:contain');
+// A theme may carry its own `logo` (e.g. a white-text mark for a dark
+// ground); otherwise the family logo is used.
+function themeLogo(cfg, themeKey) {
+  if (!cfg) return '';
+  const th = (cfg.themes || {})[themeKey] || {};
+  return th.logo || cfg.logo || '';
+}
+
+function cstmLogo(cfg, themeKey) {
+  const src = themeLogo(cfg, themeKey);
+  if (!src) return '';
+  return markHtml(src, 'cstm-logo', cfg.logoStyle || 'height:40px;max-width:150px;object-fit:contain');
 }
 
 function cstmFooter(s) {
@@ -1031,7 +1042,7 @@ CSTM.cover = (s, t, f, cfg) => {
   return `<div class="slide cstm cstm-cover ${f}" style="${v}">
     <div class="cstm-top">
       <div class="cstm-eyebrow">${esc(fl.eyebrow)}</div>
-      ${cstmLogo(cfg)}
+      ${cstmLogo(cfg, s.theme)}
     </div>
     <div class="cstm-grow">
       <div class="cstm-rule"></div>
@@ -1048,7 +1059,7 @@ CSTM['cover-image'] = (s, t, f, cfg) => {
   return `<div class="slide cstm cstm-cover-image ${f}" style="${v}">
     <div class="cstm-top">
       <div class="cstm-eyebrow">${esc(fl.eyebrow)}</div>
-      ${cstmLogo(cfg)}
+      ${cstmLogo(cfg, s.theme)}
     </div>
     <div class="cstm-photo">${photoBlock(fl.photoUrl, 'FEATURE IMAGE')}</div>
     <div class="cstm-grow">
@@ -1077,7 +1088,7 @@ CSTM.tip = (s, t, f, cfg) => {
   const v  = cstmVars(cfg, s.theme);
   return `<div class="slide cstm cstm-tip ${f}" style="${v}" data-step="${esc(fl.step)}">
     <div class="cstm-kicker">${esc(fl.kicker)}</div>
-    <h2 class="cstm-h2 cstm-grow">${acc(fl.headline, 'var(--cacc)')}</h2>
+    <h2 class="cstm-h2 cstm-grow"><span>${acc(fl.headline, 'var(--cacc)')}</span></h2>
     ${fl.body ? `<p class="cstm-body">${lineBreak(fl.body)}</p>` : ''}
     ${cstmFooter(s)}
   </div>`;
