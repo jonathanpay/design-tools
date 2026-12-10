@@ -30,11 +30,11 @@ const fmtSlide = (slide) => slide.format === 'portrait' ? 'portrait' : '';
 // ── Families ───────────────────────────────────────────────────────
 const FAMILIES = {
   'jp-editorial': {
-    brand: 'jp', label: 'JP — Editorial', subtitle: 'Refined navy + gold',
+    brand: 'jp', retired: true, label: 'JP — Editorial', subtitle: 'Refined navy + gold',
     themes: ['navy','white','gold'],
   },
   'jp-magazine': {
-    brand: 'jp', label: 'JP — Magazine', subtitle: 'Luxe oversized italic',
+    brand: 'jp', retired: true, label: 'JP — Magazine', subtitle: 'Luxe oversized italic',
     themes: ['navy','cream','midnight'],
   },
   'hea-clean': {

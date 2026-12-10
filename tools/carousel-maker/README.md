@@ -43,6 +43,12 @@ without a second asset file.
 **Built-in families** (`jp-editorial`, `jp-magazine`, `hea-clean`, `hea-shapes`)
 have their own CSS-bound layouts and ship in the repo.
 
+`jp-editorial` and `jp-magazine` are **retired** (`retired: true` in
+`templates.js`): JP Standard is Jon's one family now. They still render, so
+saved decks and share links that use them open as before, but the family
+picker only shows a retired family to a deck already on it, and the template
+browser leaves them out. New carousels start on `jp-standard`.
+
 **Custom-style families** render on the generic `.cstm` engine: two font
 families plus per-theme colour roles (`bg`, `bgAlt`, `text`, `textMuted`,
 `accent`, `accentText`, `rule`, `swatch`). Imported via the app's

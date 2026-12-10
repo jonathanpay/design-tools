@@ -9,6 +9,9 @@ const T = window.CarouselTemplates;
 // ── State ──────────────────────────────────────────────────────────
 const DEFAULT_HANDLE_JP = '@jonathanpay';
 const DEFAULT_HANDLE_HEA = '@holisticemailacademy';
+// New carousels start here. JP Editorial and JP Magazine are retired
+// (still render, so old decks and share links open, but hidden from pickers).
+const DEFAULT_FAMILY = T.FAMILIES['jp-standard'] ? 'jp-standard' : 'jp-editorial';
 
 function defaultsFor(family, layout, idx){
   const fields = {};
@@ -17,12 +20,12 @@ function defaultsFor(family, layout, idx){
     if (/url$/i.test(def.id)) fields[def.id] = '';
     else fields[def.id] = def.ph || '';
   });
-  const fam = T.FAMILIES[family] || T.FAMILIES['jp-editorial'];
+  const fam = T.FAMILIES[family] || T.FAMILIES[DEFAULT_FAMILY];
   const brand = fam.brand;
   const handle = fam._handle || (brand === 'hea' ? DEFAULT_HANDLE_HEA : DEFAULT_HANDLE_JP);
   return {
     family, layout,
-    theme: Object.keys(T.THEMES[family] || T.THEMES['jp-editorial'])[0],
+    theme: Object.keys(T.THEMES[family] || T.THEMES[DEFAULT_FAMILY])[0],
     icon: 'none',
     format: state?.format || 'square',
     pg: String(idx).padStart(2,'0'),
@@ -48,7 +51,7 @@ const state = {
 };
 
 // Seed with a cover slide
-state.slides.push(defaultsFor('jp-editorial', 'cover', 1));
+state.slides.push(defaultsFor(DEFAULT_FAMILY, 'cover', 1));
 state.slides[0].pgTot = '05';
 
 // ── DOM refs ───────────────────────────────────────────────────────
@@ -90,7 +93,9 @@ function init(){
 function buildFamilyPicker(){
   const wrap = $('#family-picker');
   wrap.innerHTML = '';
+  const current = state.slides[state.currentIdx]?.family;
   Object.entries(T.FAMILIES).forEach(([key, fam]) => {
+    if (fam.retired && key !== current) return;   // retired: only shown to a deck already using it
     const btn = document.createElement('button');
     btn.className = 'family-card' + (fam._custom ? ' family-card-custom' : '');
     btn.dataset.family = key;
@@ -667,6 +672,7 @@ function setupShowcase(){
     return s;
   };
   Object.entries(T.FAMILIES).forEach(([famKey, fam]) => {
+    if (fam.retired) return;
     const row = document.createElement('div');
     row.className = 'show-row';
     row.innerHTML = `<h3>${fam.label}</h3><div class="row-sub">${fam.subtitle}</div><div class="show-grid"></div>`;
@@ -794,7 +800,7 @@ function contrastColor(hex) {
 window.deleteCustomTemplate = function(id){
   if (!confirm('Remove this template from your library?')) return;
   const slide = state.slides[state.currentIdx];
-  if (slide.family === id) setFamily('jp-editorial');
+  if (slide.family === id) setFamily(DEFAULT_FAMILY);
   T.removeCustomFamily(id);
   saveCustomTemplates();
   buildFamilyPicker();
@@ -1231,7 +1237,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   $('#btn-new-carousel').onclick = () => {
     if (!confirm('Start a new carousel? Your current work will be replaced.')) return;
-    state.slides = [defaultsFor('jp-editorial','cover',1)];
+    state.slides = [defaultsFor(DEFAULT_FAMILY,'cover',1)];
     state.slides[0].pgTot = '01';
     state.currentIdx = 0;
     state.format = 'square';
