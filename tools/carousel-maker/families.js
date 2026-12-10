@@ -139,6 +139,93 @@ window.CAROUSEL_STOCK_FAMILIES = [
         accent: '#1E1B4B', accentText: '#E9E8F0', rule: 'rgba(54,55,55,0.14)'
       }
     }
+  },
+
+  /* ── HEM — Brand (Holistic Email Marketing, the consultancy) ──────
+        Colours from holisticemailmarketing.com (logo.svg and theme
+        main.css, read 2026-12-10): logo orange #F6921E, red #BE1E2D,
+        green #8CC03F, grey #6D6E70, ink #231F20; site navy #2F3689 and
+        sky blue #4AA4DB. The site sets headings in Effra (a paid face)
+        with Lato as its own fallback, body in Open Sans — so Lato here.
+        Navy carries the white-text logo; the other grounds the normal one. */
+  {
+    id: 'hem-brand',
+    label: 'HEM — Brand',
+    subtitle: 'Holistic Email Marketing: white, navy, logo colours',
+    handle: 'holisticemailmarketing.com',
+    logo: 'assets/logos/hem-full.svg',
+    logoStyle: 'height:30px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Lato', 'Helvetica Neue', Arial, sans-serif",
+      bodyFamily: "'Open Sans', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Lato:wght@400;700;900&family=Open+Sans:wght@400;600;700'
+    },
+    themes: {
+      white: {
+        label: 'White', swatch: '#FFFFFF', bg: '#FFFFFF', bgAlt: '#F7F7F7',
+        text: '#231F20', textMuted: '#555555',
+        accent: '#BE1E2D', accentText: '#FFFFFF', rule: 'rgba(35,31,32,0.12)'
+      },
+      navy: {
+        label: 'Navy', swatch: '#2F3689', bg: '#2F3689', bgAlt: '#252A6C',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.78)',
+        accent: '#F6921E', accentText: '#231F20', rule: 'rgba(255,255,255,0.16)',
+        logo: 'assets/logos/hem-full-inv.svg'
+      },
+      sky: {
+        label: 'Sky', swatch: '#4AA4DB', bg: '#4AA4DB', bgAlt: '#3B93CA',
+        text: '#14183F', textMuted: 'rgba(20,24,63,0.78)',
+        accent: '#2F3689', accentText: '#FFFFFF', rule: 'rgba(20,24,63,0.18)'
+      },
+      green: {
+        label: 'Green', swatch: '#8CC03F', bg: '#8CC03F', bgAlt: '#7DAF33',
+        text: '#231F20', textMuted: 'rgba(35,31,32,0.78)',
+        accent: '#2F3689', accentText: '#FFFFFF', rule: 'rgba(35,31,32,0.18)'
+      },
+      orange: {
+        label: 'Orange', swatch: '#F6921E', bg: '#F6921E', bgAlt: '#E5830F',
+        text: '#231F20', textMuted: 'rgba(35,31,32,0.8)',
+        accent: '#2F3689', accentText: '#FFFFFF', rule: 'rgba(35,31,32,0.18)'
+      }
+    }
+  },
+
+  /* ── Kath Pay — Signature (Kath's own posts and deconstructions) ──
+        From kathpay.com (read 2026-12-10): Poppins throughout, black on
+        white, warm grey #66615C, and the site accent hsl(284,14%,73%) =
+        lavender #BFB1C4. That lavender is too pale for text on white, so
+        the White theme uses a deepened plum #6B4F78 for accent words —
+        derived, not a published brand colour. No wordmark: the handle and
+        author slide carry her name. */
+  {
+    id: 'kath-signature',
+    label: 'Kath Pay — Signature',
+    subtitle: 'Poppins, black and white, lavender',
+    handle: 'kathpay.com',
+    logo: '',
+    logoStyle: 'height:34px;max-width:150px;object-fit:contain',
+    fonts: {
+      headingFamily: "'Poppins', 'Helvetica Neue', Arial, sans-serif",
+      bodyFamily: "'Poppins', 'Helvetica Neue', Arial, sans-serif",
+      googleFonts: 'Poppins:wght@400;500;600;700;800'
+    },
+    themes: {
+      white: {
+        label: 'White', swatch: '#FFFFFF', bg: '#FFFFFF', bgAlt: '#F4F1F5',
+        text: '#000000', textMuted: '#66615C',
+        accent: '#6B4F78', accentText: '#FFFFFF', rule: 'rgba(0,0,0,0.12)'
+      },
+      black: {
+        label: 'Black', swatch: '#000000', bg: '#000000', bgAlt: '#1A1A1A',
+        text: '#FFFFFF', textMuted: 'rgba(255,255,255,0.72)',
+        accent: '#BFB1C4', accentText: '#000000', rule: 'rgba(255,255,255,0.16)'
+      },
+      lavender: {
+        label: 'Lavender', swatch: '#BFB1C4', bg: '#BFB1C4', bgAlt: '#B1A1B7',
+        text: '#000000', textMuted: 'rgba(0,0,0,0.72)',
+        accent: '#3E2C47', accentText: '#FFFFFF', rule: 'rgba(0,0,0,0.16)'
+      }
+    }
   }
 ];
 

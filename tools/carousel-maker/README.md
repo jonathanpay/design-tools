@@ -70,6 +70,22 @@ Currently shipped:
   as the web-loaded fallback, Inter body. Mirrors the deck spec
   `Sermon Deck — Visual Style Specification (LTSL Brand)`.
 
+- **HEM — Brand** (`hem-brand`) — Holistic Email Marketing, the
+  consultancy. Themes `white` / `navy` / `sky` / `green` / `orange`, taken
+  from holisticemailmarketing.com's logo and stylesheet (navy `#2F3689`, sky
+  `#4AA4DB`, logo orange `#F6921E`, green `#8CC03F`, red `#BE1E2D`, ink
+  `#231F20`). Lato headings (the site's own fallback for its paid Effra face),
+  Open Sans body. Logo `assets/logos/hem-full.svg`; the navy theme uses the
+  white-text `hem-full-inv.svg`.
+- **Kath Pay — Signature** (`kath-signature`) — Kath's own posts. Themes
+  `white` / `black` / `lavender`, from kathpay.com: Poppins, black on white,
+  warm grey `#66615C`, lavender `#BFB1C4`. The White theme's plum accent
+  `#6B4F78` is a darkened lavender for legibility, not a published colour.
+  No logo; the handle and author slide carry her name.
+
+A theme may set its own `logo`, which wins over the family `logo` on that
+theme (used for HEM's navy).
+
 ### Engine notes for family authors
 
 - Headings are forced to `font-weight: 800/900`. Single-weight faces (e.g.

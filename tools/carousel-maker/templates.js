@@ -1009,13 +1009,22 @@ function markHtml(src, cls, style){
 // Author-slide mark: slide-level override (logoUrl) wins, else the family mark.
 function authorMark(s, cfg, familyFallback){
   const fl = s.fields || {};
-  const src = fl.logoUrl || (cfg && cfg.logo) || familyFallback || '';
+  const src = fl.logoUrl || themeLogo(cfg, s.theme) || familyFallback || '';
   return markHtml(src, 'author-mark', (cfg && cfg.logoStyle) || '');
 }
 
-function cstmLogo(cfg) {
-  if (!cfg.logo) return '';
-  return markHtml(cfg.logo, 'cstm-logo', cfg.logoStyle || 'height:40px;max-width:150px;object-fit:contain');
+// A theme may carry its own `logo` (e.g. a white-text mark for a dark
+// ground); otherwise the family logo is used.
+function themeLogo(cfg, themeKey) {
+  if (!cfg) return '';
+  const th = (cfg.themes || {})[themeKey] || {};
+  return th.logo || cfg.logo || '';
+}
+
+function cstmLogo(cfg, themeKey) {
+  const src = themeLogo(cfg, themeKey);
+  if (!src) return '';
+  return markHtml(src, 'cstm-logo', cfg.logoStyle || 'height:40px;max-width:150px;object-fit:contain');
 }
 
 function cstmFooter(s) {
@@ -1031,7 +1040,7 @@ CSTM.cover = (s, t, f, cfg) => {
   return `<div class="slide cstm cstm-cover ${f}" style="${v}">
     <div class="cstm-top">
       <div class="cstm-eyebrow">${esc(fl.eyebrow)}</div>
-      ${cstmLogo(cfg)}
+      ${cstmLogo(cfg, s.theme)}
     </div>
     <div class="cstm-grow">
       <div class="cstm-rule"></div>
@@ -1048,7 +1057,7 @@ CSTM['cover-image'] = (s, t, f, cfg) => {
   return `<div class="slide cstm cstm-cover-image ${f}" style="${v}">
     <div class="cstm-top">
       <div class="cstm-eyebrow">${esc(fl.eyebrow)}</div>
-      ${cstmLogo(cfg)}
+      ${cstmLogo(cfg, s.theme)}
     </div>
     <div class="cstm-photo">${photoBlock(fl.photoUrl, 'FEATURE IMAGE')}</div>
     <div class="cstm-grow">
