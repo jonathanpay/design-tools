@@ -654,7 +654,8 @@ async function exportAllToPdfInner(){
   });
   slides.forEach((s, i) => {
     if (i > 0) pdf.addPage([pw, ph], pw > ph ? 'l' : 'p');
-    pdf.addImage(s.img, 'PNG', 0, 0, pw, ph);
+    // 'FAST' is lossless compression. Without it jsPDF stores raw pixels, about 5 MB a slide.
+    pdf.addImage(s.img, 'PNG', 0, 0, pw, ph, undefined, 'FAST');
   });
   pdf.save(fileStem() + '.pdf');
   toast('PDF exported');
