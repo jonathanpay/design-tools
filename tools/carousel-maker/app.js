@@ -1014,7 +1014,22 @@ function relTime(ts){
   return Math.round(d/86400000) + 'd ago';
 }
 
+// ?name=... in the page URL sets the carousel name and wins over a name stored
+// in a share link, saved file or draft. Read once, then removed from the URL.
+let _urlName = null;
+
+function readUrlName(){
+  const params = new URLSearchParams(location.search);
+  if (!params.has('name')) return;
+  _urlName = params.get('name').trim().slice(0, 80) || null;
+  params.delete('name');
+  const qs = params.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+}
+
 function checkUrlOrDraft(){
+  readUrlName();
+  if (_urlName) state.name = _urlName;
   if (location.hash.startsWith('#c=')){
     try {
       const data = JSON.parse(_fromBase64(location.hash.slice(3)));
@@ -1068,7 +1083,7 @@ function _applyCarouselData(data, quiet){
     saveCustomTemplates();
   }
   state.slides = data.slides;
-  state.name = typeof data.name === 'string' ? data.name : '';
+  state.name = _urlName || (typeof data.name === 'string' ? data.name : '');
   state.format = data.format || 'square';
   state.currentIdx = Math.min(data.currentIdx || 0, data.slides.length - 1);
   if (data.tweaks) state.tweaks = { ...TWEAKS_DEFAULTS, ...data.tweaks };
@@ -1241,6 +1256,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!confirm('Start a new carousel? Your current work will be replaced.')) return;
     state.slides = [defaultsFor(DEFAULT_FAMILY,'cover',1)];
     state.slides[0].pgTot = '01';
+    _urlName = null;
     state.name = '';
     state.currentIdx = 0;
     state.format = 'square';
