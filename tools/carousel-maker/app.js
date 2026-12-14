@@ -592,6 +592,15 @@ async function exportAll(){
 }
 
 async function exportAllToPdf(){
+  try { await exportAllToPdfInner(); }
+  catch (err) {
+    console.error('PDF export failed', err);
+    renderCanvas();
+    toast('PDF failed: ' + (err && err.message ? err.message : err));
+  }
+}
+
+async function exportAllToPdfInner(){
   if (!window.jspdf) return toast('PDF exporter loading…');
   if (!window.html2canvas) return toast('Exporter loading…');
   toast('Exporting to PDF…');
