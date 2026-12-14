@@ -592,7 +592,7 @@ async function exportAll(){
 }
 
 async function exportAllToPdf(){
-  if (!window.html2pdf) return toast('PDF exporter loading…');
+  if (!window.jspdf) return toast('PDF exporter loading…');
   if (!window.html2canvas) return toast('Exporter loading…');
   toast('Exporting to PDF…');
   const origIdx = state.currentIdx;
@@ -621,42 +621,23 @@ async function exportAllToPdf(){
     await new Promise(r => setTimeout(r, 50));
   }
 
-  // Create PDF
-  const pageSize = state.format === 'portrait' ? 'a5' : [100, 100];
-  const pdf = window.html2pdf().set({
-    margin: 5,
-    filename: 'carousel.pdf',
-    image: { type: 'png', quality: 0.98 },
-    html2canvas: { scale: 2 },
-    jsPDF: {
-      orientation: state.format === 'portrait' ? 'p' : 'l',
-      unit: 'mm',
-      format: pageSize,
-    },
-  });
-
-  // Add first slide
-  const firstSlide = document.createElement('div');
-  const firstImg = document.createElement('img');
-  firstImg.src = slides[0].img;
-  firstImg.style.maxWidth = '100%';
-  firstSlide.appendChild(firstImg);
-  pdf.html(firstSlide);
-
-  // Add remaining slides
-  for (let i = 1; i < slides.length; i++){
-    pdf.addPage();
-    const slideDiv = document.createElement('div');
-    const img = document.createElement('img');
-    img.src = slides[i].img;
-    img.style.maxWidth = '100%';
-    slideDiv.appendChild(img);
-    pdf.html(slideDiv);
-  }
-
   state.currentIdx = origIdx;
   renderCanvas();
-  pdf.save();
+
+  // One page per slide, page sized to the slide so nothing is scaled or cropped
+  const { jsPDF } = window.jspdf;
+  const pw = slides[0].w, ph = slides[0].h;
+  const pdf = new jsPDF({
+    orientation: pw > ph ? 'l' : 'p',
+    unit: 'px',
+    format: [pw, ph],
+    hotfixes: ['px_scaling'],
+  });
+  slides.forEach((s, i) => {
+    if (i > 0) pdf.addPage([pw, ph], pw > ph ? 'l' : 'p');
+    pdf.addImage(s.img, 'PNG', 0, 0, pw, ph);
+  });
+  pdf.save('carousel.pdf');
   toast('PDF exported');
 }
 

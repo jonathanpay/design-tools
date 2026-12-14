@@ -7,7 +7,7 @@ client-side; opened at `https://jonathanpay.github.io/tools/carousel-maker/`.
 
 | File | Role |
 |---|---|
-| `index.html` | Shell; loads html2canvas/html2pdf, then `templates.js` → `families.js` → `app.js` |
+| `index.html` | Shell; loads html2canvas/jsPDF, then `templates.js` → `families.js` → `app.js` |
 | `templates.js` | Engine: built-in layout families, layouts, field defs, custom-family registration |
 | `templates.css` | Engine styles (built-in families + the `.cstm` generic custom-family block) |
 | `app.js` | UI: pickers, editor, import/export, share links, localStorage persistence |
