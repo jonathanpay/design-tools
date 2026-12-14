@@ -14,6 +14,23 @@ client-side; opened at `https://jonathanpay.github.io/tools/carousel-maker/`.
 | `families.js` | Stock (repo-shipped) custom-style families — see below |
 | `assets/` | Icons and static assets |
 
+## Carousel name and file names
+
+The toolbar has a **Carousel name** field. It sets the file name for every
+export: `<name>.pdf`, `<name>-01.png`, `<name>-02.png` and so on, and `<name>.json`
+for ↓ Save. The name is slugified (`Why Email Flows Fail: Q1` becomes
+`why-email-flows-fail-q1`) and falls back to `carousel` when empty.
+
+The name is stored in the carousel data as a top-level `name` string, so it
+travels with ↓ Save files, Share links and the autosaved draft. A share link is
+`<tool URL>#c=<base64 of UTF-8 JSON>`, and generated links only need to include
+`name` alongside `slides`, `format` and `tweaks`:
+
+```json
+{ "version": 1, "name": "Why Email Flows Fail", "format": "square",
+  "tweaks": {}, "slides": [ ... ] }
+```
+
 ## Layouts
 
 Eleven layouts, available to every family: `cover`, `cover-image`, `stat`,

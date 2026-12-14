@@ -354,6 +354,18 @@ body.has-banner #main{ padding-top: calc(32px + 37px); }
 
 .toolbar-section{ display: flex; gap: 8px; align-items: center; }
 
+.toolbar-section #carousel-name{
+  width: 190px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  color: inherit;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: inherit;
+}
+.toolbar-section #carousel-name:focus{ outline: none; border-color: var(--ui-accent); }
+
 .format-toggle{
   display: inline-flex;
   background: var(--ui-bg);
