@@ -44,6 +44,7 @@ const TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
 }/*EDITMODE-END*/;
 
 const state = {
+  name: '',
   format: 'square',
   slides: [],
   currentIdx: 0,
@@ -346,6 +347,7 @@ function setFormat(fmt){
 // ── Reflect current slide into sidebar UI ─────────────────────────
 function reflectSidebar(){
   const slide = state.slides[state.currentIdx];
+  $('#carousel-name').value = state.name || '';
   $$('.family-card').forEach(b => b.classList.toggle('active', b.dataset.family === slide.family));
   $$('.layout-btn').forEach(b => b.classList.toggle('active', b.dataset.layout === slide.layout));
   buildThemePicker();
@@ -534,6 +536,14 @@ function deleteSlide(idx){
 }
 
 // ── Export ────────────────────────────────────────────────────────
+// File-name stem from the carousel name: 'My Post: Q1!' -> 'my-post-q1'.
+// Falls back to 'carousel' when no name is set.
+function fileStem(){
+  const s = (state.name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+  return s || 'carousel';
+}
+
 async function exportSlide(){
   if (!window.html2canvas) return toast('Exporter loading…');
   const wrap = $('#slide-canvas-wrap');
@@ -555,7 +565,7 @@ async function exportSlide(){
   wrap.style.transform = prevTransform;
   // Download
   const a = document.createElement('a');
-  a.download = `carousel-${String(state.currentIdx + 1).padStart(2,'0')}.png`;
+  a.download = `${fileStem()}-${String(state.currentIdx + 1).padStart(2,'0')}.png`;
   a.href = canvas.toDataURL('image/png');
   a.click();
   toast('PNG downloaded');
@@ -581,7 +591,7 @@ async function exportAll(){
     });
     wrap.style.transform = prevTransform;
     const a = document.createElement('a');
-    a.download = `carousel-${String(i+1).padStart(2,'0')}.png`;
+    a.download = `${fileStem()}-${String(i+1).padStart(2,'0')}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
     await new Promise(r => setTimeout(r, 250));
@@ -646,7 +656,7 @@ async function exportAllToPdfInner(){
     if (i > 0) pdf.addPage([pw, ph], pw > ph ? 'l' : 'p');
     pdf.addImage(s.img, 'PNG', 0, 0, pw, ph);
   });
-  pdf.save('carousel.pdf');
+  pdf.save(fileStem() + '.pdf');
   toast('PDF exported');
 }
 
@@ -989,7 +999,7 @@ function debouncePersistDraft(){
 function persistDraft(){
   try {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
-      version: 1, savedAt: Date.now(),
+      version: 1, savedAt: Date.now(), name: state.name,
       format: state.format, tweaks: state.tweaks,
       slides: state.slides, currentIdx: state.currentIdx,
     }));
@@ -1058,6 +1068,7 @@ function _applyCarouselData(data, quiet){
     saveCustomTemplates();
   }
   state.slides = data.slides;
+  state.name = typeof data.name === 'string' ? data.name : '';
   state.format = data.format || 'square';
   state.currentIdx = Math.min(data.currentIdx || 0, data.slides.length - 1);
   if (data.tweaks) state.tweaks = { ...TWEAKS_DEFAULTS, ...data.tweaks };
@@ -1067,13 +1078,13 @@ function saveCarousel(){
   const usedCustom = T.getCustomFamilies()
     .filter(cfg => state.slides.some(s => s.family === cfg.id));
   const data = {
-    version: 1, format: state.format,
+    version: 1, name: state.name, format: state.format,
     tweaks: state.tweaks, slides: state.slides,
     ...(usedCustom.length ? { customTemplates: usedCustom } : {}),
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.download = 'carousel.json';
+  a.download = fileStem() + '.json';
   a.href = URL.createObjectURL(blob);
   a.click();
   URL.revokeObjectURL(a.href);
@@ -1092,7 +1103,7 @@ function shareCarousel(){
     .filter(cfg => state.slides.some(s => s.family === cfg.id))
     .map(cfg => ({ ...cfg, logo: '' })); // strip logos to keep URL short
   const data = {
-    version: 1, format: state.format, tweaks: state.tweaks, slides: state.slides,
+    version: 1, name: state.name, format: state.format, tweaks: state.tweaks, slides: state.slides,
     ...(usedCustom.length ? { customTemplates: usedCustom } : {}),
   };
   const encoded = _toBase64(JSON.stringify(data));
@@ -1145,6 +1156,7 @@ function doLoadCarousel(){
 window.addEventListener('DOMContentLoaded', () => {
   init();
   // Toolbar
+  $('#carousel-name').oninput = e => { state.name = e.target.value; debouncePersistDraft(); };
   $('#btn-duplicate').onclick = duplicateSlide;
   $('#btn-export').onclick = exportSlide;
   $('#btn-export-all').onclick = exportAll;
@@ -1229,6 +1241,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!confirm('Start a new carousel? Your current work will be replaced.')) return;
     state.slides = [defaultsFor(DEFAULT_FAMILY,'cover',1)];
     state.slides[0].pgTot = '01';
+    state.name = '';
     state.currentIdx = 0;
     state.format = 'square';
     state.tweaks = { ...TWEAKS_DEFAULTS };
