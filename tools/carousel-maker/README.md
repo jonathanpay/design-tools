@@ -31,6 +31,17 @@ travels with ↓ Save files, Share links and the autosaved draft. A share link i
   "tweaks": {}, "slides": [ ... ] }
 ```
 
+The name can also be set with a `name` query parameter, which wins over any
+name stored in a share link, saved file or draft:
+
+```
+https://jonathanpay.github.io/tools/carousel-maker/?name=Why%20Email%20Flows%20Fail#c=...
+```
+
+The parameter is read once and removed from the address bar (other query
+parameters stay). It works on its own too, to name a fresh or restored
+carousel. Names are trimmed and capped at 80 characters.
+
 ## Layouts
 
 Eleven layouts, available to every family: `cover`, `cover-image`, `stat`,
